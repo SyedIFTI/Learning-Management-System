@@ -1,0 +1,28 @@
+# Environment Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & Diagnostics
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+
+# Runtime & Cache
+.cache/
+.nyc_output/
+
+# Test Coverage
+coverage/

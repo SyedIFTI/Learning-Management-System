@@ -14,27 +14,48 @@ import Articel from "../Components/HomePageComp/Articel";
 import Courses from "../Components/HomePageComp/Courses";
 import {motion} from "motion/react"
 import Curosr from "../Components/HomePageComp/Curosr";
+import SplitText from '../Components/animations/SplitText'
+import FadeContent from '../Components/animations/FadeContent'
+
 const Home = () => {
+  const handleAnimationComplete = () => {
+  console.log('All letters have animated!');
+};
   return (
     <>
       <div>
-        <div className="w-full h-full">
+       
+        <div className="w-full  h-full">
             <Curosr/>
-          <div className="w-full h-full   hero overflow-hidden px-2 ">
+          <div className="w-full h-full   hero overflow-hidden ">
             <Navbar />
-            <motion.div  className="md:flex">
-              <div className="content-div w-full text-white py-2 md:p-10">
+            <motion.div  className="md:flex bg-orange-400 ">
+              <div className=" w-[200%] text-white py-2 md:p-10">
+              <SplitText
+  text="Leading educational platform available online"
+  className="text-9xl font-semibold "
+  delay={60}
+  duration={0.6}
+  ease="power3.out"
+  splitType="chars"
+  from={{ opacity: 0, y: 40 }}
+  to={{ opacity: 1, y: 0 }}
+  threshold={0.1}
+  rootMargin="-100px"
+  textAlign="left"
+  onLetterAnimationComplete={handleAnimationComplete}
+/>
                 <h1 className="text-4xl font-semibold md:text-6xl tracking-wider">
-                  Leading educational platform available online
+                
                 </h1>
-                <p className="text-lg text-gray-200 md:mt-2 md:w-80">
+                {/* <p className="text-lg text-gray-200 md:mt-2 md:w-80">
                   Online courses from the world's leading experts. Join 17
                   million learners today
-                </p>
+                </p> */}
                 <button className=" mt-2 px-2 py-1 w-34      md:px-2 md:py-2 text-emerald-950 bg-lime-400 md:w-44 md:rounded-lg md:mt-1">
                   Get Started
                 </button>
-                <div className="flex items-center justify-between mt-4  md:w-[60%] ">
+                {/* <div className="flex items-center justify-between mt-4  md:w-[60%] ">
                   <h1 className="text-white font-bold tracking-wide md:text-4xl border-b-4 border-lime-400">
                     270+
                   </h1>
@@ -44,11 +65,10 @@ const Home = () => {
                   <h1 className="text-white font-bold tracking-wide md:text-4xl border-b-4 border-lime-400">
                     330+
                   </h1>
-                </div>
+                </div> */}
               </div>
-              <div className="image-div w-full flex justify-center items-center">
-                <img src={girlImage} className="" alt="" />
-              </div>
+         
+            
             </motion.div>
           </div>
         </div>
@@ -123,6 +143,9 @@ const Home = () => {
 
         {/* BANNER */}
         <div className="w-full md:flex md:justify-between md:h-92 bg-emerald-800  px-4 md:p-10 mt-5 py-2 ">
+
+<div style={{ width: '100%', height: '600px', position: 'relative' }}>
+ 
           <div className="text-white w-full">
             <h1 className="text-4xl font-bold md:text-6xl">
               Become an instructor
@@ -135,6 +158,7 @@ const Home = () => {
               Start teaching
             </button>
           </div>
+</div>
           <div className="mt-5 md:mt-0 md:w-full md:h-full md:flex md:justify-center md:items-center ">
             <img className="object-cover h-92 " src={menImage} alt="" />
           </div>

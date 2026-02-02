@@ -5,6 +5,7 @@ import { PORT } from './constants.js'
 dotenv.config({
     path:"/.env"
 })
+import passport from './config/passport.js';
 DbConnection().then(()=>{
     app.on('Error',(error)=>{
         console.log("ERROR: ",error)

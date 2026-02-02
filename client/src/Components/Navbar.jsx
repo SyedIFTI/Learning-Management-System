@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import {motion, useScroll} from 'motion/react'
+import { Link } from 'react-router-dom'
+import { studentAuth } from '@/context/StudentContext'
 const Navbar = () => {
   const [scroll, setscroll] = useState(false)
 const scrollYProgress = useScroll().scrollYProgress
-
+const {IsStudent,Loading} = studentAuth()
   useEffect(() => {
    const handlescroll = ()=>{
     setscroll(window.scrollY>50)
@@ -13,23 +15,28 @@ const scrollYProgress = useScroll().scrollYProgress
   
   return (
     <>
- <motion.div 
-  className='w-full h-15 relative -ml-2 '>
- <div className={`flex p-2  fixed  h-20 z-[10] justify-between py-2 w-full  transition-colors duration-300 items-center ${scroll ? "-translate-y-100" : "bg-transparent"}`}>
-<h1 className='brand md:text-2xl text-xl text-lime-400 '>LearnAxis</h1>
-<div className='flex gap-1'>
-<motion.button
-  whileHover={{ scale: 1.1 }}
-  whileTap={{ scale: 0.9 }}
-  className="cursor-pointer bg-lime-400 md:py-2 md:text-base text-emerald-900 text-sm px-2 py-1 rounded-lg font-semibold"
+{Loading ? "Loading": <motion.div 
+  className='w-full relative -ml-2  '>
+ <div className='flex justify-between p-2 px-10  shadow-md'>
+<h1 className='brand md:text-2xl text-xl text-orange-400 '>LearnAxis</h1>
+<div className='flex gap-2 justify-center items-center'>
+  <Link to={"/instructor-login"} className='text-sm font-mono mr-4'>Teach on LearnAxis</Link>
+{IsStudent?<Link to={"/student/profile"}>Profile</Link>:<div>
+<div className='flex gap-2'>
+  <Link
+to={"/student-login"}
+  className="border-2 border-orange-400 flex justify-center items-center w-22 cursor-pointer bg-orange-400 md:py-2 md:text-base text-black text-sm px-2 py-1 rounded-lg font-semibold"
 >
-Create account
-</motion.button>
+Log in
+</Link>
 
-    <button className='border-2 px-4  text-sm font-semibold cursor-pointer border-lime-400 rounded-lg text-lime-500 md:text-base md:w-28'>SignIn</button>
+    <Link to={"/student-signup"} className='flex justify-center items-center cursor-pointer bg-white border-2 border-orange-400  md:py-2 md:text-base text-orange-400 text-sm px-2 py-1 rounded-lg font-semibold w-22'>Sign up</Link>
+
+</div>
+</div>}
 </div>
     </div>
- </motion.div>
+ </motion.div>}
     </>
   )
 }

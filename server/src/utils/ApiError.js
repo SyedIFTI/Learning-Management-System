@@ -1,11 +1,11 @@
 class ApiError extends Error{
-    constructor(statusCode, errors=[] , message = "Something Went worng",statck){
+    constructor(statusCode, message,errors=[],stack){
 super(message)
     this.message  = message
     this.statusCode = statusCode
     this.data = null
     this.errors = errors
-    this.stack = statck
+    this.stack = stack
     this.success = false
     }
 }
